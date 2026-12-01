@@ -1,0 +1,25 @@
+<section class="admin-products">
+  <div class="admin-products__heading"><p>ShopAI administration</p><h1>Product catalogue</h1><span>Manage product details and stock using the existing ShopAI catalogue API.</span> <a href="/admin/orders">Manage order tracking</a></div>
+  <p class="admin-products__notice admin-products__notice--success" *ngIf="message">{{ message }}</p><p class="admin-products__notice admin-products__notice--error" *ngIf="error">{{ error }}</p>
+  <div class="admin-products__layout">
+    <form class="admin-product-form" [formGroup]="productForm" (ngSubmit)="save()">
+      <h2>{{ editingId ? 'Edit product' : 'Add product' }}</h2>
+      <div class="admin-product-form__grid">
+        <label>Product ID<input formControlName="id" [readonly]="!!editingId" type="text" /></label><label>Name<input formControlName="name" type="text" /></label>
+        <label>Category<input formControlName="category" type="text" /></label><label>Subcategory<input formControlName="subcategory" type="text" /></label>
+        <label>Audience<select formControlName="audience"><option value="women">Women</option><option value="girls">Girls</option><option value="baby-toddler">Baby & toddler</option><option value="beauty">Beauty</option></select></label><label>Age range<input formControlName="ageRange" placeholder="Optional, e.g. 1-2" type="text" /></label>
+        <label>Price<input formControlName="price" type="number" min="0" /></label><label>Discount (%)<input formControlName="discount" type="number" min="0" max="100" /></label>
+        <label>Stock<input formControlName="stock" type="number" min="0" /></label><label>Rating<input formControlName="rating" type="number" min="0" max="5" step="0.1" /></label>
+        <label>Sizes<input formControlName="size" placeholder="S, M, L" type="text" /></label><label>Colours<input formControlName="color" placeholder="Rose, Gold" type="text" /></label>
+        <label>Material<input formControlName="material" type="text" /></label><label>Occasions<input formControlName="occasion" placeholder="Festive, Wedding" type="text" /></label>
+        <label class="admin-product-form__wide">Tags<input formControlName="tags" placeholder="saree, festive, ethnic" type="text" /></label>
+        <label class="admin-product-form__wide">Description<textarea formControlName="description" rows="3" placeholder="Add a concise product description, or generate one with Gemini."></textarea></label>
+        <label class="admin-product-form__wide">Image path<input formControlName="image" placeholder="/images/product.jpg" type="text" /></label>
+      </div>
+      <p class="admin-product-form__error" *ngIf="descriptionError">{{ descriptionError }}</p>
+      <button class="admin-product-form__generate" type="button" (click)="generateDescription()" [disabled]="isGeneratingDescription">{{ isGeneratingDescription ? 'Generating…' : 'Generate with Gemini' }}</button>
+      <button type="submit">{{ editingId ? 'Save product' : 'Add product' }}</button><button class="admin-product-form__quiet" type="button" *ngIf="editingId" (click)="cancel()">Cancel</button>
+    </form>
+    <div class="admin-product-list"><div class="admin-product-list__bar"><h2>Products</h2><span>{{ products.length }} items</span></div><article *ngFor="let product of products"><img [src]="product.image" [alt]="product.name" /><div><strong>{{ product.name }}</strong><p>{{ product.category }} · {{ product.subcategory }}</p><span>₹{{ product.price }} · Stock {{ product.stock }}</span></div><button type="button" (click)="edit(product)">Edit</button><button class="admin-product-list__delete" type="button" (click)="remove(product)">Delete</button></article></div>
+  </div>
+</section>

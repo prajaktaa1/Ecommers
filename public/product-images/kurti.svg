@@ -1,0 +1,21 @@
+<svg width="800" height="1000" viewBox="0 0 800 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="1000" rx="36" fill="url(#bg)"/>
+  <circle cx="626" cy="186" r="126" fill="#FFF8FB" fill-opacity="0.55"/>
+  <rect x="88" y="88" width="624" height="824" rx="28" fill="#FFFDFE" fill-opacity="0.72"/>
+  <path d="M304 314h192l84 108-61 44-39-45v297c0 30-25 54-55 54H375c-30 0-55-24-55-54V421l-39 45-61-44 84-108Z" fill="#D28CB2"/>
+  <path d="M400 314c30 0 54 24 54 54v58H346v-58c0-30 24-54 54-54Z" fill="#B4548B"/>
+  <path d="M334 484c31 14 60 21 87 21 38 0 74-13 109-40" stroke="#FFF4F9" stroke-width="18" stroke-linecap="round"/>
+  <path d="M340 574c33 15 65 22 95 22 31 0 61-7 90-21" stroke="#FFF4F9" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="400" cy="442" r="11" fill="#FFF4F9"/>
+  <circle cx="400" cy="490" r="11" fill="#FFF4F9"/>
+  <circle cx="400" cy="538" r="11" fill="#FFF4F9"/>
+  <text x="118" y="860" fill="#8D2A63" font-family="Arial, sans-serif" font-size="42" font-weight="700">Kurti Edit</text>
+  <text x="118" y="912" fill="#A35C83" font-family="Arial, sans-serif" font-size="24">Pastel tailoring for everyday styling</text>
+  <defs>
+    <linearGradient id="bg" x1="95" y1="90" x2="690" y2="916" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1F7"/>
+      <stop offset="0.52" stop-color="#F5DDF0"/>
+      <stop offset="1" stop-color="#EAD3FF"/>
+    </linearGradient>
+  </defs>
+</svg>

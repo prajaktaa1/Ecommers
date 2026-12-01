@@ -1,0 +1,111 @@
+<app-women-categories *ngIf="activeCategory.toLowerCase() === 'women'"></app-women-categories>
+<section id="women-products" class="product-listing" [class.product-listing--sarees]="activeCategory.toLowerCase() === 'sarees'">
+  <div class="product-listing__inner">
+    <div class="product-listing__heading">
+      <div>
+        <p>ShopAI catalogue</p>
+        <h1>{{ activeCategory.toLowerCase() === 'offers' ? 'Offers for Every Day' : activeCategory.toLowerCase() === 'wedding' ? 'The Wedding Edit' : activeCategory.toLowerCase() === 'sarees' ? 'Sarees for Every Occasion' : activeCategory.toLowerCase() === 'jewellery' ? 'Jewellery for Every Occasion' : activeCategory.toLowerCase() === 'beauty' ? 'Beauty for Every Day' : activeCategory.toLowerCase() === 'bags' ? 'Bags for Every Day' : activeCategory.toLowerCase() === 'footwear' ? 'Footwear for Every Occasion' : activeCategory.toLowerCase() === 'baby & kids' ? 'Baby & Kids Essentials' : activeCategory.toLowerCase() === 'women' ? 'Products For You' : 'Women, beauty and baby favourites' }}</h1>
+        <p class="product-listing__subtitle" *ngIf="activeCategory.toLowerCase() === 'sarees'">Explore Banarasi, Cotton, Silk and Organza sarees curated for everyday, festive and wedding looks.</p>
+      </div>
+
+      <label class="product-listing__sort">
+        <span>Sort your edit</span>
+        <select [value]="sortOption" (change)="onSortChange($event)">
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="discount-high" *ngIf="activeCategory.toLowerCase() === 'offers'">Highest Discount</option>
+        </select>
+      </label>
+    </div>
+
+    <section class="saree-edits" *ngIf="activeCategory.toLowerCase() === 'sarees'" aria-label="Shop sarees by style">
+      <a *ngFor="let edit of sareeEdits" [routerLink]="['/products']" [queryParams]="{ category: 'Sarees', subcategory: edit.subcategory }"><img [src]="edit.image" [alt]="edit.label + ' saree'"><span>{{ edit.label }} <strong>View All →</strong></span></a>
+    </section>
+
+    <section class="saree-edits jewellery-edits" *ngIf="activeCategory.toLowerCase() === 'jewellery'" aria-label="Shop jewellery by style">
+      <a *ngFor="let edit of jewelleryEdits" [routerLink]="['/products']" [queryParams]="{ category: 'Jewellery', subcategory: edit.subcategory }"><img [src]="edit.image" [alt]="edit.label"><span>{{ edit.label }} <strong>View All →</strong></span></a>
+    </section>
+    <section class="saree-edits beauty-edits" *ngIf="activeCategory.toLowerCase() === 'beauty'" aria-label="Shop beauty by category">
+      <a *ngFor="let edit of beautyEdits" [routerLink]="['/products']" [queryParams]="{ category: 'Beauty', subcategory: edit.subcategory }"><img [src]="edit.image" [alt]="edit.label"><span>{{ edit.label }} <strong>View All →</strong></span></a>
+    </section>
+    <section class="saree-edits beauty-edits" *ngIf="activeCategory.toLowerCase() === 'beauty' && activeSubcategory.toLowerCase() === 'makeup'" aria-label="Shop makeup by type">
+      <a *ngFor="let edit of makeupEdits" [routerLink]="['/products']" [queryParams]="{ category: 'Beauty', subcategory: edit.subcategory, q: searchQuery || null }"><img [src]="edit.image" [alt]="edit.label"><span>{{ edit.label }} <strong>View All →</strong></span></a>
+    </section>
+    <section class="saree-edits beauty-edits" *ngIf="activeCategory.toLowerCase() === 'beauty' && activeSubcategory.toLowerCase() === 'beauty electronics'" aria-label="Shop beauty electronics by type">
+      <a *ngFor="let edit of electronicsEdits" [routerLink]="['/products']" [queryParams]="{ category: 'Beauty', subcategory: edit.subcategory, q: searchQuery || null }"><img [src]="edit.image" [alt]="edit.label"><span>{{ edit.label }} <strong>View All →</strong></span></a>
+    </section>
+    <section class="saree-edits bag-edits" *ngIf="activeCategory.toLowerCase() === 'bags'" aria-label="Shop bags by category">
+      <a *ngFor="let edit of bagEdits" [routerLink]="['/products']" [queryParams]="{ category: 'Bags', subcategory: edit.subcategory }"><img [src]="edit.image" [alt]="edit.label"><span>{{ edit.label }} <strong>View All →</strong></span></a>
+    </section>
+    <section class="saree-edits footwear-edits" *ngIf="activeCategory.toLowerCase() === 'footwear'" aria-label="Shop footwear by category">
+      <a *ngFor="let edit of footwearEdits" [routerLink]="['/products']" [queryParams]="{ category: 'Footwear', subcategory: edit.subcategory }"><img [src]="edit.image" [alt]="edit.label"><span>{{ edit.label }} <strong>View All →</strong></span></a>
+    </section>
+    <section class="saree-edits baby-kids-edits" *ngIf="activeCategory.toLowerCase() === 'baby & kids'" aria-label="Shop baby and kids by category">
+      <a *ngFor="let edit of babyKidsEdits" [routerLink]="['/products']" [queryParams]="{ category: 'Baby & Kids', subcategory: edit.subcategory }"><img [src]="edit.image" [alt]="edit.label"><span>{{ edit.label }} <strong>View All →</strong></span></a>
+    </section>
+    <section class="saree-edits baby-kids-edits" *ngIf="activeCategory.toLowerCase() === 'baby & kids' && activeSubcategory.toLowerCase() === 'girls dresses'" aria-label="Shop girls fashion by type">
+      <a *ngFor="let edit of girlsEdits" [routerLink]="['/products']" [queryParams]="{ category: 'Baby & Kids', subcategory: edit.subcategory, q: searchQuery || null }"><img [src]="edit.image" [alt]="edit.label"><span>{{ edit.label }} <strong>View All →</strong></span></a>
+    </section>
+    <section class="saree-edits editorial-edits" *ngIf="activeCategory.toLowerCase() === 'offers' || activeCategory.toLowerCase() === 'wedding'" aria-label="Shop by edit">
+      <a *ngFor="let edit of editorialEdits" [routerLink]="['/products']" [queryParams]="{ category: activeCategory, section: edit.key, q: searchQuery || null }"><img [src]="edit.image" [alt]="edit.label"><span>{{ edit.label }} <strong>View All →</strong></span></a>
+    </section>
+
+    <div class="product-listing__content">
+      <aside class="product-listing__filters" aria-label="Product filters">
+        <div class="product-listing__filters-heading">
+          <div>
+            <p>Filters</p>
+            <span>{{ resultCount }} products</span>
+          </div>
+          <button type="button" (click)="clearFilters()">Clear</button>
+        </div>
+
+        <label>Category<select [value]="filters.category" (change)="onFilterChange('category', $event)"><option value="">All categories</option><option *ngFor="let option of categoryOptions" [value]="option">{{ option }}</option></select></label>
+        <label>Price<select [value]="filters.price" (change)="onFilterChange('price', $event)"><option value="">Any price</option><option *ngFor="let option of priceOptions" [value]="option.value">{{ option.label }}</option></select></label>
+        <label>Size<select [value]="filters.size" (change)="onFilterChange('size', $event)"><option value="">All sizes</option><option *ngFor="let option of sizeOptions" [value]="option">{{ option }}</option></select></label>
+        <label>Color<select [value]="filters.color" (change)="onFilterChange('color', $event)"><option value="">All colors</option><option *ngFor="let option of colorOptions" [value]="option">{{ option }}</option></select></label>
+        <label>Material<select [value]="filters.material" (change)="onFilterChange('material', $event)"><option value="">All materials</option><option *ngFor="let option of materialOptions" [value]="option">{{ option }}</option></select></label>
+        <label>Occasion<select [value]="filters.occasion" (change)="onFilterChange('occasion', $event)"><option value="">All occasions</option><option *ngFor="let option of occasionOptions" [value]="option">{{ option }}</option></select></label>
+        <label>Rating<select [value]="filters.rating" (change)="onFilterChange('rating', $event)"><option value="">Any rating</option><option value="4.5">4.5 and above</option><option value="4.7">4.7 and above</option><option value="4.8">4.8 and above</option></select></label>
+        <label *ngIf="activeCategory.toLowerCase() === 'women' || activeCategory.toLowerCase() === 'offers'">Discount<select [value]="filters.discount" (change)="onFilterChange('discount', $event)"><option value="">Any discount</option><option value="10">10% and above</option><option value="20">20% and above</option><option value="30">30% and above</option></select></label>
+        <label>Age range<select [value]="filters.ageRange" (change)="onFilterChange('ageRange', $event)"><option value="">All ages</option><option *ngFor="let option of ageRangeOptions" [value]="option">{{ option }} years</option></select></label>
+      </aside>
+
+      <div class="product-listing__results">
+        <div class="product-listing__interpretation" *ngIf="searchQuery && searchIntent">
+          <p>Interpreted search: “{{ searchQuery }}”</p>
+          <div class="product-listing__chips"><span *ngFor="let chip of searchChips">{{ chip }}</span></div>
+        </div>
+        <p class="product-listing__empty" role="alert" *ngIf="searchError">{{ searchError }}</p>
+        <div class="product-listing__results-bar">
+          <p><strong>{{ resultCount }}</strong> styles found</p>
+          <span *ngIf="searchQuery; else categoryLabel">Results for “{{ searchQuery }}”</span>
+          <ng-template #categoryLabel><span *ngIf="activeCategory; else catalogueLabel">{{ activeCategory }} picks</span></ng-template>
+          <ng-template #catalogueLabel><span>Curated women, beauty &amp; baby picks</span></ng-template>
+        </div>
+        <ng-container *ngIf="displayProducts.length; else emptyState">
+          <ng-container *ngIf="activeCategory.toLowerCase() === 'sarees'; else jewelleryProducts">
+            <section class="saree-product-section" *ngFor="let group of sareeSections">
+              <div class="saree-product-section__heading"><h2>{{ group.label }}</h2><a *ngIf="group.subcategory" [routerLink]="['/products']" [queryParams]="{ category: 'Sarees', subcategory: group.subcategory, q: searchQuery || null }">View All →</a></div>
+              <div class="product-listing__grid"><app-product-card *ngFor="let product of group.products" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div>
+            </section>
+          </ng-container>
+          <ng-template #jewelleryProducts><ng-container *ngIf="activeCategory.toLowerCase() === 'jewellery'; else beautyProducts"><section class="saree-product-section" *ngFor="let group of jewellerySections"><div class="saree-product-section__heading"><h2>{{ group.label }}</h2><a *ngIf="group.subcategory" [routerLink]="['/products']" [queryParams]="{ category: 'Jewellery', subcategory: group.subcategory, q: searchQuery || null }">View All →</a></div><div class="product-listing__grid"><app-product-card *ngFor="let product of group.products" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div></section></ng-container></ng-template>
+          <ng-template #beautyProducts><ng-container *ngIf="activeCategory.toLowerCase() === 'beauty'; else bagProducts"><section class="saree-product-section" *ngFor="let group of beautySections"><div class="saree-product-section__heading"><h2>{{ group.label }}</h2><a *ngIf="group.subcategory" [routerLink]="['/products']" [queryParams]="{ category: 'Beauty', subcategory: group.subcategory, q: searchQuery || null }">View All →</a></div><div class="product-listing__grid"><app-product-card *ngFor="let product of group.products" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div></section></ng-container></ng-template>
+          <ng-template #bagProducts><ng-container *ngIf="activeCategory.toLowerCase() === 'bags'; else footwearProducts"><section class="saree-product-section" *ngFor="let group of bagSections"><div class="saree-product-section__heading"><h2>{{ group.label }}</h2><a *ngIf="group.subcategory" [routerLink]="['/products']" [queryParams]="{ category: 'Bags', subcategory: group.subcategory, q: searchQuery || null }">View All →</a></div><div class="product-listing__grid"><app-product-card *ngFor="let product of group.products" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div></section></ng-container></ng-template>
+          <ng-template #footwearProducts><ng-container *ngIf="activeCategory.toLowerCase() === 'footwear'; else babyKidsProducts"><section class="saree-product-section" *ngFor="let group of footwearSections"><div class="saree-product-section__heading"><h2>{{ group.label }}</h2><a *ngIf="group.subcategory" [routerLink]="['/products']" [queryParams]="{ category: 'Footwear', subcategory: group.subcategory, q: searchQuery || null }">View All →</a></div><div class="product-listing__grid"><app-product-card *ngFor="let product of group.products" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div></section></ng-container></ng-template>
+          <ng-template #babyKidsProducts><ng-container *ngIf="activeCategory.toLowerCase() === 'baby & kids'; else editorialProducts"><section class="saree-product-section" *ngFor="let group of babyKidsSections"><div class="saree-product-section__heading"><h2>{{ group.label }}</h2><a *ngIf="group.subcategory" [routerLink]="['/products']" [queryParams]="{ category: 'Baby & Kids', subcategory: group.subcategory, q: searchQuery || null }">View All →</a></div><div class="product-listing__grid"><app-product-card *ngFor="let product of group.products" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div></section></ng-container></ng-template>
+          <ng-template #editorialProducts><ng-container *ngIf="(activeCategory.toLowerCase() === 'offers' || activeCategory.toLowerCase() === 'wedding') && !activeSection; else regularProducts"><section class="saree-product-section" *ngFor="let group of editorialSections"><div class="saree-product-section__heading"><h2>{{ group.label }}</h2><a [routerLink]="['/products']" [queryParams]="{ category: activeCategory, section: group.key, q: searchQuery || null }">View All →</a></div><div class="product-listing__grid"><app-product-card *ngFor="let product of group.products.slice(0, 4)" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div></section></ng-container></ng-template>
+          <ng-template #regularProducts><div class="product-listing__grid"><app-product-card *ngFor="let product of displayProducts" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div></ng-template>
+        </ng-container>
+        <ng-template #emptyState>
+          <p class="product-listing__empty" *ngIf="isLoading || isSearchLoading; else loadedEmptyState">Loading ShopAI products…</p>
+          <ng-template #loadedEmptyState><p class="product-listing__empty" *ngIf="searchQuery && !searchError; else noFilterMatches">No products match “{{ searchQuery }}”. Try another product, category, or style.</p></ng-template>
+          <ng-template #noFilterMatches><p class="product-listing__empty" *ngIf="!searchError">No products match these filters.</p></ng-template>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+<section class="wishlist-page">
+  <div class="wishlist-page__inner">
+    <div class="wishlist-page__heading">
+      <div>
+        <p>Saved for later</p>
+        <h1>Your wishlist</h1>
+      </div>
+      <div class="wishlist-page__actions" *ngIf="wishlistService.count()">
+        <span>{{ wishlistService.count() }} saved items</span>
+        <button type="button" (click)="wishlistService.clear()">Clear all</button>
+      </div>
+    </div>
+
+    <div class="wishlist-page__grid" *ngIf="wishlistService.items().length; else emptyWishlist">
+      <app-product-card *ngFor="let product of wishlistService.items()" [product]="product" [productId]="product.id" [wishlistMode]="true"></app-product-card>
+    </div>
+
+    <ng-template #emptyWishlist>
+      <div class="wishlist-page__empty">
+        <span class="wishlist-page__empty-icon" aria-hidden="true">♡</span>
+        <h2>Your wishlist is waiting for something lovely.</h2>
+        <p>Save favourites from any product card and find them here whenever you are ready.</p>
+        <a routerLink="/products">Browse products</a>
+      </div>
+    </ng-template>
+  </div>
+</section>

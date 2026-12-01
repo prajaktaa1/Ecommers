@@ -1,0 +1,46 @@
+<main class="profile-page">
+  <div class="profile-page__intro"><p>MY ACCOUNT</p><h1>Profile &amp; addresses</h1><span>Manage your details and the things you love.</span></div>
+  <section class="profile-hero" aria-label="Account overview">
+    <div class="profile-hero__identity">
+      <div class="profile-avatar" aria-hidden="true">{{ (profileService.profile()?.fullName || 'S').charAt(0).toUpperCase() }}</div>
+      <div><p>WELCOME TO SHOPAI</p><h2>{{ profileService.profile()?.fullName || 'Your profile' }}</h2><span>{{ profileService.profile()?.phone || 'Add your mobile number' }}</span><span>{{ profileService.profile()?.email || 'No email added' }}</span></div>
+    </div>
+    <div class="profile-hero__actions"><button class="profile-button profile-button--primary" type="button" (click)="startEditingDetails()">Edit Profile</button><a class="profile-button" routerLink="/orders">My Orders</a><button class="profile-button" type="button" (click)="logout()">Logout</button></div>
+  </section>
+
+  <p class="profile-message" *ngIf="message" role="status">{{ message }}</p>
+  <div class="profile-layout">
+    <aside class="profile-shortcuts" aria-label="Account navigation">
+      <h2>Your account</h2><p>Everything you need, in one place.</p>
+      <a class="profile-shortcut" routerLink="/orders"><span class="profile-shortcut__icon" aria-hidden="true">&#9635;</span><span><strong>My Orders</strong><small>View your purchases</small></span><b aria-hidden="true">&#8594;</b></a>
+      <a class="profile-shortcut" routerLink="/wishlist"><span class="profile-shortcut__icon" aria-hidden="true">&#9825;</span><span><strong>Wishlist</strong><small>Your saved favourites</small></span><b aria-hidden="true">&#8594;</b></a>
+      <a class="profile-shortcut" routerLink="/saved-looks"><span><strong>Saved Looks</strong><small>Your outfit combinations</small></span><b aria-hidden="true">&#8594;</b></a>
+      <button class="profile-shortcut" type="button" (click)="addressesSection.scrollIntoView({ behavior: 'smooth', block: 'start' })"><span class="profile-shortcut__icon" aria-hidden="true">&#8962;</span><span><strong>Saved Addresses</strong><small>Manage delivery details</small></span><b aria-hidden="true">&#8594;</b></button>
+      <a class="profile-shortcut" routerLink="/cart"><span class="profile-shortcut__icon" aria-hidden="true">&#9633;</span><span><strong>Cart</strong><small>Review your bag</small></span><b aria-hidden="true">&#8594;</b></a>
+    </aside>
+
+    <div class="profile-main">
+      <section class="profile-panel" aria-labelledby="personal-title">
+        <div class="profile-panel__heading"><div><p>YOUR DETAILS</p><h2 id="personal-title">Personal Information</h2><span>Your details, just the way you like them.</span></div><button class="profile-link" *ngIf="!editingDetails" type="button" (click)="startEditingDetails()">Edit</button></div>
+        <dl class="profile-details" *ngIf="!editingDetails"><div><dt>Full Name</dt><dd>{{ profileService.profile()?.fullName || 'Not provided' }}</dd></div><div><dt>Email</dt><dd>{{ profileService.profile()?.email || 'Not provided' }}</dd></div><div><dt>Mobile Number</dt><dd>{{ profileService.profile()?.phone || 'Not provided' }}</dd></div></dl>
+        <form class="profile-form" *ngIf="editingDetails" [formGroup]="detailsForm" (ngSubmit)="saveDetails()">
+          <div class="profile-form__grid"><label>Full Name<input formControlName="fullName" type="text" /></label><label>Email<input [value]="profileService.profile()?.email || ''" type="email" disabled /></label><label>Mobile Number<input formControlName="phone" type="tel" /></label></div>
+          <div class="profile-form__actions"><button class="profile-button profile-button--primary" type="submit" [disabled]="detailsForm.invalid">Save details</button><button class="profile-button" type="button" (click)="cancelEditingDetails()">Cancel</button></div>
+        </form>
+      </section>
+
+      <section class="profile-panel profile-addresses" #addressesSection aria-labelledby="addresses-title">
+        <div class="profile-panel__heading"><div><p>YOUR DELIVERY DETAILS</p><h2 id="addresses-title">Saved Addresses</h2><span>Keep your favourite delivery spots close.</span></div><button class="profile-button" type="button" (click)="addAddress()">+ Add New Address</button></div>
+        <div class="profile-addresses__empty" *ngIf="!profileService.profile()?.addresses?.length && !showAddressForm"><strong>No saved addresses yet</strong><span>Add an address for a smoother checkout.</span></div>
+        <div class="profile-addresses__grid"><article class="profile-address" *ngFor="let address of profileService.profile()?.addresses"><div class="profile-address__top"><strong>{{ address.fullName }}</strong><span *ngIf="address.isDefault">Default</span></div><p>{{ address.address }}, {{ address.city }}, {{ address.state }} - {{ address.pincode }}</p><p>{{ address.phone }}</p><div><button class="profile-link" type="button" (click)="editAddress(address)">Edit</button><button class="profile-link" type="button" (click)="removeAddress(address.id)">Delete</button></div></article></div>
+        <form class="profile-form profile-address-form" *ngIf="showAddressForm" [formGroup]="addressForm" (ngSubmit)="saveAddress()">
+          <h3>{{ editingAddressId ? 'Edit address' : 'Add a new address' }}</h3>
+          <div class="profile-form__grid"><label>Full Name<input formControlName="fullName" type="text" /></label><label>Phone<input formControlName="phone" type="tel" /></label><label class="profile-form__wide">Address<textarea formControlName="address" rows="2"></textarea></label><label>City<input formControlName="city" type="text" /></label><label>State<input formControlName="state" type="text" /></label><label>Pincode<input formControlName="pincode" type="text" /></label></div>
+          <label class="profile-check"><input formControlName="isDefault" type="checkbox" /> Use as my default address</label>
+          <div class="profile-form__actions"><button class="profile-button profile-button--primary" type="submit" [disabled]="addressForm.invalid">{{ editingAddressId ? 'Update address' : 'Save address' }}</button><button class="profile-button" type="button" (click)="cancelAddress()">Cancel</button></div>
+        </form>
+      </section>
+      <section class="profile-danger"><div><h2>Delete account</h2><p>Request permanent account deletion from ShopAI support.</p></div><button class="profile-link" type="button" (click)="requestAccountDeletion()">Delete Account</button></section>
+    </div>
+  </div>
+</main>

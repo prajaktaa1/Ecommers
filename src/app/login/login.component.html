@@ -1,0 +1,43 @@
+<section class="auth-page" [class.auth-page--embedded]="embedded">
+  <div class="auth-card">
+    <p class="auth-eyebrow">Existing customer</p>
+    <h1>Login to ShopAI</h1>
+    <p class="auth-copy">
+      Access your saved styles, wishlist picks, and future personalized shopping experience.
+    </p>
+
+    <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <label>
+        <span>Email</span>
+        <input type="email" formControlName="email" placeholder="Enter your email" autocomplete="email" />
+        <small class="auth-field-error" *ngIf="loginForm.controls.email.touched && loginForm.controls.email.invalid">
+          Enter a valid email address.
+        </small>
+      </label>
+
+      <label>
+        <span>Password</span>
+        <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Enter your password" autocomplete="current-password" />
+        <button class="auth-password-toggle" type="button" (click)="showPassword = !showPassword" [attr.aria-pressed]="showPassword">{{ showPassword ? 'Hide password' : 'Show password' }}</button>
+        <small
+          class="auth-field-error"
+          *ngIf="loginForm.controls.password.touched && loginForm.controls.password.invalid"
+        >
+          Password is required.
+        </small>
+      </label>
+
+      <p class="auth-message auth-message--success" *ngIf="successMessage" aria-live="polite">{{ successMessage }}</p>
+      <p class="auth-message auth-message--error" *ngIf="errorMessage" aria-live="assertive">{{ errorMessage }}</p>
+
+      <button type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+
+    <div class="auth-links">
+      <a routerLink="/register">New to ShopAI? Create an account</a>
+      <a href="mailto:help@shopai.com?subject=Forgot%20Password">Forgot Password</a>
+    </div>
+  </div>
+</section>

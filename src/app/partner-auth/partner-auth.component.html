@@ -1,0 +1,16 @@
+<section class="partner-auth-page">
+  <div class="partner-auth-card">
+    <p>{{ roleLabel }} access</p><h1>{{ title }}</h1><span>{{ description }}</span>
+    <div class="partner-auth-tabs"><button type="button" [class.partner-auth-tabs__active]="mode === 'login'" (click)="setMode('login')">Sign in</button><button type="button" [class.partner-auth-tabs__active]="mode === 'register'" (click)="setMode('register')">Create account</button></div>
+    <form *ngIf="mode === 'login'" [formGroup]="loginForm" (ngSubmit)="login()">
+      <label>Email<input formControlName="email" type="email" placeholder="you@example.com" /></label><label>Password<input formControlName="password" type="password" placeholder="Your password" /></label>
+      <p class="partner-auth-error" *ngIf="error">{{ error }}</p><button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Signing in…' : 'Sign in' }}</button>
+    </form>
+    <form *ngIf="mode === 'register'" [formGroup]="registerForm" (ngSubmit)="register()">
+      <label>Full name<input formControlName="fullName" type="text" placeholder="Your name" /></label><label>Email<input formControlName="email" type="email" placeholder="you@example.com" /></label><label>Password<input formControlName="password" type="password" placeholder="Create a password" /></label>
+      <p class="partner-auth-error" *ngIf="error">{{ error }}</p><button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Creating…' : 'Create account' }}</button>
+    </form>
+    <p class="partner-auth-message" *ngIf="message">{{ message }}</p>
+    <a routerLink="/login">Customer login</a>
+  </div>
+</section>

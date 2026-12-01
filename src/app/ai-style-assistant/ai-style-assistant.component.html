@@ -1,0 +1,136 @@
+<section class="ai-style-assistant">
+  <div class="ai-style-assistant__inner">
+    <div class="ai-style-assistant__hero">
+      <div class="ai-style-assistant__copy">
+        <p class="ai-style-assistant__eyebrow">Future shopping experience</p>
+        <h2>Find Your Perfect Look with AI</h2>
+        <p class="ai-style-assistant__text">
+          Explore coordinated fashion, beauty, and baby outfit ideas selected from the ShopAI catalogue.
+        </p>
+        <div class="ai-style-assistant__tags">
+          <span>Outfit matching</span>
+          <span>Occasion styling</span>
+          <span>Baby outfit ideas</span>
+          <span>Complete-the-look</span>
+        </div>
+        <p><a routerLink="/try-on">Try On With Your Photo →</a></p>
+      </div>
+
+      <div class="ai-style-assistant__aside">
+        <div class="ai-style-assistant__preview">
+          <strong>ShopAI stylist</strong>
+          <p>Try a prompt like "I need a wedding outfit under ₹5,000" to explore matching products.</p>
+        </div>
+        <form class="ai-style-assistant__form" [formGroup]="assistantForm" (ngSubmit)="onSubmit()">
+          <label for="assistant-prompt">Tell ShopAI what you need</label>
+          <textarea
+            id="assistant-prompt"
+            formControlName="prompt"
+            rows="4"
+            placeholder="I need a wedding outfit under ₹5,000"
+          ></textarea>
+          <small
+            class="ai-style-assistant__field-error"
+            *ngIf="assistantForm.controls.prompt.touched && assistantForm.controls.prompt.invalid"
+          >
+            Enter a shopping request with at least a few words.
+          </small>
+          <button class="ai-style-assistant__button" type="submit" [disabled]="isLoading">
+            {{ isLoading ? 'Finding looks...' : 'Try AI Stylist' }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="ai-style-assistant__results" *ngIf="isLoading || assistantResult || errorMessage">
+      <div class="ai-style-assistant__loading" *ngIf="isLoading">Matching products, totals, and complete-the-look ideas...</div>
+
+      <p class="ai-style-assistant__error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <div class="ai-style-assistant__result-shell" *ngIf="assistantResult && !isLoading">
+        <p *ngIf="assistantResult.aiUnavailable" role="status">AI is temporarily unavailable. Showing the best catalogue matches.</p>
+        <div class="ai-style-assistant__result-header">
+          <div>
+            <p class="ai-style-assistant__result-eyebrow">Recommended for your prompt</p>
+            <h3>{{ assistantResult.title }}</h3>
+            <p> Your request: {{ assistantResult.prompt }} </p>
+            <p class="ai-style-assistant__result-reason">{{ assistantResult.reason }}</p>
+            <p *ngIf="assistantResult.notice">{{ assistantResult.notice }}</p>
+          </div>
+
+          <div class="ai-style-assistant__summary">
+            <span>Estimated total</span>
+            <strong>{{ assistantResult.totalPrice | currency:'INR':'symbol':'1.0-0' }}</strong>
+            <small *ngIf="assistantResult.budget">
+              Budget {{ assistantResult.budget | currency:'INR':'symbol':'1.0-0' }}
+            </small>
+            <small *ngIf="assistantResult.budgetRemaining !== null">{{ assistantResult.budgetRemaining | currency:'INR':'symbol':'1.0-0' }} remaining</small>
+          </div>
+        </div>
+
+        <div class="ai-style-assistant__cards">
+          <app-product-card
+            *ngFor="let product of assistantResult.recommendedProducts"
+            [product]="product"
+            [productId]="product.id"
+            [recommendationReason]="product.reason"
+          ></app-product-card>
+        </div>
+
+        <div class="ai-style-assistant__details">
+          <section class="ai-style-assistant__panel" *ngIf="assistantResult.completeTheLook.length">
+            <div class="ai-style-assistant__panel-heading">
+              <p>Complete the look</p>
+              <h4>Optional add-ons that pair well</h4>
+            </div>
+            <p>Optional pairings are not included in the estimated total.</p>
+            <div *ngFor="let group of assistantResult.completeTheLookGroups">
+            <h5>{{ group.title }}</h5>
+            <div class="ai-style-assistant__cards ai-style-assistant__cards--compact">
+              <app-product-card
+                *ngFor="let product of group.products"
+                [product]="product"
+                [productId]="product.id"
+                [recommendationReason]="product.reason"
+              ></app-product-card>
+            </div>
+            </div>
+          </section>
+
+          <section class="ai-style-assistant__panel" *ngIf="assistantResult.alternatives.length">
+            <div class="ai-style-assistant__panel-heading">
+              <p>Alternatives</p>
+              <h4>Other ways to approach the same prompt</h4>
+            </div>
+
+            <article class="ai-style-assistant__alternative" *ngFor="let alternative of assistantResult.alternatives">
+              <div class="ai-style-assistant__alternative-header">
+                <div>
+                  <h5>{{ alternative.title }}</h5>
+                  <p>{{ alternative.reason }}</p>
+                </div>
+                <strong>{{ alternative.totalPrice | currency:'INR':'symbol':'1.0-0' }}</strong>
+              </div>
+
+              <div class="ai-style-assistant__cards ai-style-assistant__cards--compact">
+                <app-product-card
+                  *ngFor="let product of alternative.products"
+                  [product]="product"
+                  [productId]="product.id"
+                  [recommendationReason]="product.reason"
+                ></app-product-card>
+              </div>
+            </article>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-style-assistant__grid">
+      <article class="ai-style-assistant__card" *ngFor="let feature of features">
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </article>
+    </div>
+  </div>
+</section>

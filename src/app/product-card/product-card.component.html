@@ -1,0 +1,52 @@
+<article
+  class="product-card"
+  [class.product-card--interactive]="productId"
+  [attr.role]="productId ? 'link' : null"
+  [attr.tabindex]="productId ? 0 : null"
+  (click)="openDetails()"
+  (keydown.enter)="onCardKeydown($event)"
+>
+  <div class="product-card__image-wrap">
+    <a *ngIf="productId; else unlinkedImage" [routerLink]="['/products', productId]" (click)="$event.stopPropagation()"><img [src]="product.image" [alt]="product.imageAlt" (error)="handleImageError($event)" /></a>
+    <ng-template #unlinkedImage><img [src]="product.image" [alt]="product.imageAlt" (error)="handleImageError($event)" /></ng-template>
+    <span class="product-card__category">{{ product.category }}</span>
+    <button
+      class="product-card__wishlist"
+      [class.product-card__wishlist--active]="wishlistService.has(product.id)"
+      type="button"
+      [attr.aria-label]="wishlistService.has(product.id) ? 'Remove from wishlist' : 'Add to wishlist'"
+      (click)="toggleWishlist($event)"
+    >
+      <svg viewBox="0 0 24 24" focusable="false">
+        <path
+          d="M12 20.25 10.55 19C5.4 14.36 2 11.28 2 7.5A4.5 4.5 0 0 1 6.5 3C8.24 3 9.91 3.81 11 5.09 12.09 3.81 13.76 3 15.5 3A4.5 4.5 0 0 1 20 7.5c0 3.78-3.4 6.86-8.55 11.51L12 20.25Z"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <div class="product-card__content">
+    <p class="product-card__meta">{{ product.category }}</p>
+    <h3><a *ngIf="productId; else unlinkedName" [routerLink]="['/products', productId]" (click)="$event.stopPropagation()">{{ product.name }}</a><ng-template #unlinkedName>{{ product.name }}</ng-template></h3>
+    <p class="product-card__recommendation" *ngIf="recommendationReason">{{ recommendationReason }}</p>
+    <p class="product-card__rating" [attr.aria-label]="'Rated ' + product.rating + ' out of 5'">
+      <span aria-hidden="true">&#9733;</span>
+      {{ product.rating }}
+    </p>
+    <p *ngIf="outOfStock" class="product-card__availability">Out of Stock</p>
+    <p *ngIf="cartError" role="alert" class="product-card__availability">{{ cartError }}</p>
+    <div class="product-card__footer">
+      <div class="product-card__price-block">
+        <p class="product-card__price">{{ product.price | currency:'INR':'symbol':'1.0-0' }}</p>
+        <span class="product-card__original-price" *ngIf="product.originalPrice">{{ product.originalPrice | currency:'INR':'symbol':'1.0-0' }}</span>
+        <span class="product-card__discount" *ngIf="product.discount">{{ product.discount }}% off</span>
+      </div>
+      <div class="product-card__actions">
+        <button class="product-card__details" type="button" *ngIf="productId" (click)="openDetails($event)">{{ wishlistMode ? 'View Product' : 'View Details' }}</button>
+        <button class="product-card__cart" type="button" (click)="addToCart($event)" [disabled]="outOfStock">Add to Cart</button>
+        <button class="product-card__cart" type="button" *ngIf="wishlistMode" (click)="buyNow($event)" [disabled]="outOfStock">Buy Now</button>
+        <button class="product-card__details" type="button" *ngIf="wishlistMode" (click)="removeFromWishlist($event)">Remove</button>
+      </div>
+    </div>
+  </div>
+</article>

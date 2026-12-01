@@ -1,0 +1,30 @@
+<main class="try-on">
+  <div class="try-on__inner">
+    <header class="page-heading"><p class="eyebrow">SHOPAI STYLE STUDIO</p><h1>AI Virtual Try-On</h1><p>Upload a photo or use your camera to preview selected ShopAI products.</p><p class="privacy">Your photo is used only for this preview and is not permanently stored by ShopAI. It is sent to the AI provider for processing; provider retention policies may apply.</p></header>
+    <p class="privacy"><strong>DEMO</strong> · Live AI preview requires image-generation access.</p>
+    <p class="error" role="alert" *ngIf="error">{{ error }}</p>
+    <div class="try-on__layout">
+      <div class="workflow">
+        <section class="panel">
+          <p class="step">STEP 01</p><h2>Your Photo</h2><p>Choose a clear photo. JPG, PNG or WebP, up to 4 MB.</p>
+          <div class="photo-options"><label class="upload-button">Upload Photo<input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Upload your photo" (change)="upload($event)"></label><button type="button" class="secondary" (click)="openCamera()">Use Camera</button></div>
+          <div class="camera" *ngIf="cameraOpen">
+            <p *ngIf="cameraLoading">Starting camera…</p>
+            <video #cameraVideo [hidden]="!!cameraPhoto" autoplay playsinline muted aria-label="Live camera preview"></video>
+            <img *ngIf="cameraPhoto" [src]="cameraPhoto" alt="Captured camera photo">
+            <div class="actions"><button *ngIf="!cameraPhoto" type="button" (click)="capturePhoto()" [disabled]="cameraLoading">Capture Photo</button><button *ngIf="cameraPhoto" type="button" class="secondary" (click)="openCamera()">Retake</button><button *ngIf="cameraPhoto" type="button" (click)="useCameraPhoto()">Use Photo</button><button type="button" class="secondary" (click)="closeCamera()">Close Camera</button></div>
+          </div>
+          <div *ngIf="photo" class="photo"><img [src]="photo" alt="Your selected photo"><button type="button" class="secondary" (click)="removePhoto()">Delete Photo</button></div>
+        </section>
+        <section class="panel">
+          <p class="step">STEP 02</p><h2>Choose Product</h2><p>Select an in-stock ShopAI product.</p>
+          <div class="category-tabs" aria-label="Product categories"><button *ngFor="let item of categories" type="button" class="category-tab" [class.active]="category === item" [attr.aria-pressed]="category === item" (click)="category = item">{{ item }}</button></div>
+          <div class="product-picker"><button *ngFor="let product of categoryProducts" type="button" class="product-option" [class.selected-option]="selectedId === product.id" [attr.aria-pressed]="selectedId === product.id" (click)="selectProduct(product)"><img [src]="product.image" [alt]="product.name" loading="lazy"><span><strong>{{ product.name }}</strong><small>{{ product.price | currency:'INR':'symbol':'1.0-0' }}</small><small *ngIf="selectedId === product.id">Selected</small></span></button><p *ngIf="!categoryProducts.length">No in-stock products in this category right now.</p></div>
+        </section>
+        <section class="panel"><p class="step">STEP 03</p><h2>Generate Preview</h2><div class="selected" *ngIf="selected as product"><img [src]="product.image" [alt]="product.name"><div><strong>{{ product.name }}</strong><p>{{ product.price | currency:'INR':'symbol':'1.0-0' }}</p><a [routerLink]="['/products', product.id]">View Product</a></div></div><p *ngIf="!photo || !selected">Choose your photo and a product to get started.</p><label class="consent"><input type="checkbox" [(ngModel)]="consent"> I consent to sending my photo and the product image to Google Gemini to generate this preview.</label><button type="button" class="generate" (click)="generate()" [disabled]="!photo || !selected || !consent || loading">{{ loading ? 'Creating your preview…' : error ? 'Retry AI Preview' : 'Generate AI Preview' }}</button></section>
+      </div>
+      <section class="panel preview" aria-live="polite"><p class="step">YOUR STYLE PREVIEW</p><h2>AI Preview</h2><p *ngIf="loading">Creating your look. This can take a moment…</p><p *ngIf="!loading && !preview">Your generated preview will appear here.</p><img *ngIf="preview" [src]="preview" alt="AI-generated virtual try-on preview"><p *ngIf="preview">AI Preview — an approximation, not an exact fit, fabric or colour match.</p><div *ngIf="selected as product"><div class="selected"><img [src]="product.image" [alt]="product.name"><div><strong>{{ product.name }}</strong><p>{{ product.price | currency:'INR':'symbol':'1.0-0' }}</p><a [routerLink]="['/products', product.id]">View Product</a></div></div><div class="actions"><button type="button" class="secondary" (click)="wishlist.toggle(card(product))">{{ wishlist.has(product.id) ? 'Remove from Wishlist' : 'Add to Wishlist' }}</button><button type="button" (click)="cart.add(card(product))">Add to Cart</button><button type="button" (click)="buyNow()">Buy Now</button><button *ngIf="preview" type="button" class="secondary" (click)="preview = ''">Delete Preview</button></div></div></section>
+    </div>
+    <section *ngIf="suggestions.length" class="suggestions"><h2>Complete Your Look</h2><p>Complementary in-stock catalogue picks.</p><div class="suggestions__grid"><app-product-card *ngFor="let product of suggestions" [product]="product" [productId]="product.id" [recommendationReason]="product.reason"></app-product-card></div></section>
+  </div>
+</main>

@@ -1,0 +1,48 @@
+<section class="hero">
+  <div class="hero__content">
+    <div class="hero__copy">
+      <h1>Style Smarter</h1>
+      <div class="hero__actions">
+        <a class="hero__button hero__button--primary" routerLink="/products">Shop Now</a>
+        <a class="hero__button hero__button--secondary" routerLink="/my-style">Try AI Stylist</a>
+        <a class="hero__button hero__button--secondary" routerLink="/try-on">Try On With Your Photo</a>
+      </div>
+      <div class="hero__highlights">
+        <span>New this week</span>
+        <span>Easy returns</span>
+        <span>Curated collections</span>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <img src="/images/home-hero-model.png" alt="Model wearing a yellow dress and hat, holding shopping bags" />
+    </div>
+    <a class="hero__offer" routerLink="/products" [queryParams]="{ category: 'Offers', section: 'best-deals' }">
+      <span>New Season</span><strong>Deals</strong><span>Explore offers &rarr;</span>
+    </a>
+  </div>
+  <div class="hero__trust" aria-label="ShopAI promises">
+    <span>Easy Returns</span>
+    <span>Cash on Delivery</span>
+    <span>Secure Payments</span>
+    <span>AI Styling</span>
+  </div>
+  <div class="hero__promotions" aria-label="Featured collections">
+    <a routerLink="/products" [queryParams]="{ category: 'Offers', section: 'best-deals' }"><strong>New Season Deals</strong><span>Explore offers →</span></a>
+    <a routerLink="/products" [queryParams]="{ category: 'Wedding' }"><strong>Wedding Edit</strong><span>Shop occasion looks →</span></a>
+    <a routerLink="/products" [queryParams]="{ category: 'Beauty' }"><strong>Beauty Picks</strong><span>Discover your edit →</span></a>
+    <a routerLink="/products" [queryParams]="{ category: 'Baby & Kids' }"><strong>Baby Essentials</strong><span>Find little favourites →</span></a>
+  </div>
+  <div class="hero__category-heading"><p>Shop by category</p><span>Fashion, beauty and baby essentials.</span></div>
+  <div class="hero__categories" aria-label="Shop popular categories">
+    <a routerLink="/products" [queryParams]="{ category: 'Women' }"><img src="/images/catalogue-saree.jpg" alt="" /><span>Women</span></a>
+    <a routerLink="/products" [queryParams]="{ category: 'Sarees' }"><img src="/product-images/arrival-saree.jpg" alt="" /><span>Sarees</span></a>
+    <a routerLink="/products" [queryParams]="{ category: 'Jewellery' }"><img src="/product-images/jewellery/bridal-jewellery-1.jpg" alt="" /><span>Jewellery</span></a>
+    <a routerLink="/products" [queryParams]="{ category: 'Beauty' }"><img src="/product-images/beauty/makeup-1.webp" alt="" /><span>Beauty</span></a>
+    <a routerLink="/products" [queryParams]="{ category: 'Bags' }"><img src="/images/bag.jpg" alt="" /><span>Bags</span></a>
+    <a routerLink="/products" [queryParams]="{ category: 'Footwear' }"><img src="/images/catalogue-block-heels.jpg" alt="" /><span>Footwear</span></a>
+    <a routerLink="/products" [queryParams]="{ category: 'Baby & Kids' }"><img src="/images/catalogue-baby-romper.jpg" alt="" /><span>Baby &amp; Kids</span></a>
+    <a routerLink="/products" [queryParams]="{ category: 'Wedding' }"><img src="/product-images/sarees/bridal-saree-1.webp" alt="" loading="lazy" /><span>Wedding</span></a>
+    <a routerLink="/my-style"><img src="/product-images/sarees/banarasi-green-1.jpg" alt="" /><span>AI Stylist</span></a>
+    <a routerLink="/products" [queryParams]="{ category: 'Offers' }"><img src="/images/catalogue-makeup.jpg" alt="" /><span>Offers</span></a>
+  </div>
+</section>

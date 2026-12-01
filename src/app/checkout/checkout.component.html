@@ -1,0 +1,70 @@
+<section class="checkout-page">
+  <div class="checkout-page__inner" *ngIf="!orderPlaced; else successState">
+    <div class="checkout-page__heading">
+      <p>One final step</p>
+      <h1>Checkout</h1>
+    </div>
+
+    <div class="checkout-page__layout" *ngIf="cartService.items().length; else emptyCart">
+      <form class="checkout-form" [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+        <section class="checkout-panel">
+          <div class="checkout-panel__heading"><span>1</span><div><h2>Shipping address</h2><p>Where should we send your ShopAI picks?</p></div></div>
+          <p class="demo-payment-error" role="alert" *ngIf="shippingError && checkoutForm.invalid">Please complete your shipping address before placing the order.</p>
+          <div class="checkout-saved-addresses" *ngIf="profileService.profile()?.addresses?.length">
+            <p>Choose a saved address</p>
+            <button type="button" *ngFor="let savedAddress of profileService.profile()?.addresses" (click)="selectSavedAddress(savedAddress)">
+              <strong>{{ savedAddress.fullName }} <small *ngIf="savedAddress.isDefault">Default</small></strong>
+              <span>{{ savedAddress.address }}, {{ savedAddress.city }} - {{ savedAddress.pincode }}</span>
+            </button>
+          </div>
+          <div class="checkout-form__grid">
+            <label class="checkout-form__wide">Full name<input type="text" formControlName="fullName" placeholder="Your full name" /><small *ngIf="checkoutForm.controls.fullName.touched && checkoutForm.controls.fullName.invalid">Enter your full name.</small></label>
+            <label>Email address<input type="email" formControlName="email" placeholder="you@example.com" /><small *ngIf="checkoutForm.controls.email.touched && checkoutForm.controls.email.invalid">Enter a valid email address.</small></label>
+            <label>Phone number<input type="tel" formControlName="phone" placeholder="10-digit mobile number" /><small *ngIf="checkoutForm.controls.phone.touched && checkoutForm.controls.phone.invalid">Enter a valid 10-digit number.</small></label>
+            <label class="checkout-form__wide">Address<textarea formControlName="address" rows="3" placeholder="House number, street, area"></textarea><small *ngIf="checkoutForm.controls.address.touched && checkoutForm.controls.address.invalid">Enter your delivery address.</small></label>
+            <label>City<input type="text" formControlName="city" placeholder="City" /><small *ngIf="checkoutForm.controls.city.touched && checkoutForm.controls.city.invalid">Enter your city.</small></label>
+            <label>State<input type="text" formControlName="state" placeholder="State" /><small *ngIf="checkoutForm.controls.state.touched && checkoutForm.controls.state.invalid">Enter your state.</small></label>
+            <label>Pincode<input type="text" inputmode="numeric" formControlName="pincode" placeholder="6-digit pincode" /><small *ngIf="checkoutForm.controls.pincode.touched && checkoutForm.controls.pincode.invalid">Enter a valid 6-digit pincode.</small></label>
+          </div>
+        </section>
+
+        <section class="checkout-panel">
+          <div class="checkout-panel__heading"><span>2</span><div><h2>Payment method</h2><p>Demo Payment — No real money will be charged.</p></div></div>
+          <div class="checkout-payments">
+            <label [class.checkout-payments__option--active]="paymentMethod === 'card'"><input type="radio" name="payment" value="card" [checked]="paymentMethod === 'card'" (change)="paymentMethod = 'card'" /><span><strong>Credit / Debit Card</strong><small>Demo cards only. No card data is sent to ShopAI.</small></span></label>
+            <div class="demo-payment-fields" *ngIf="paymentMethod === 'card'" [formGroup]="paymentForm">
+              <label>Cardholder name<input formControlName="cardholder" autocomplete="off" placeholder="Name on demo card"></label>
+              <label>Demo card number<input type="password" inputmode="numeric" formControlName="cardNumber" autocomplete="off" placeholder="•••• •••• •••• ••••" maxlength="19"></label>
+              <label>Expiry MM/YY<input formControlName="expiry" autocomplete="off" placeholder="12/30" maxlength="5"></label>
+              <label>CVV<input type="password" inputmode="numeric" formControlName="cvv" autocomplete="off" placeholder="•••" maxlength="4"></label>
+              <small class="demo-payment-hint">Demo success: 4111 1111 1111 1111 · 12/30 · 123. Demo failure: 4000 0000 0000 0002. Do not enter real card details.</small>
+            </div>
+            <label [class.checkout-payments__option--active]="paymentMethod === 'upi'"><input type="radio" name="payment" value="upi" [checked]="paymentMethod === 'upi'" (change)="paymentMethod = 'upi'" /><span><strong>UPI</strong><small>Simulated payment; no UPI request is sent.</small></span></label>
+            <div class="demo-payment-fields" *ngIf="paymentMethod === 'upi'" [formGroup]="paymentForm"><label>Demo UPI ID<input formControlName="upi" autocomplete="off" placeholder="demo@upi"></label></div>
+            <label [class.checkout-payments__option--active]="paymentMethod === 'netbanking'"><input type="radio" name="payment" value="netbanking" [checked]="paymentMethod === 'netbanking'" (change)="paymentMethod = 'netbanking'" /><span><strong>Net Banking</strong><small>Choose a demo bank.</small></span></label>
+            <div class="demo-payment-fields" *ngIf="paymentMethod === 'netbanking'" [formGroup]="paymentForm"><label>Demo bank<select formControlName="bank"><option value="">Select demo bank</option><option value="demo-one">Demo Bank One</option><option value="demo-two">Demo Bank Two</option></select></label></div>
+            <label [class.checkout-payments__option--active]="paymentMethod === 'cod'"><input type="radio" name="payment" value="cod" [checked]="paymentMethod === 'cod'" (change)="paymentMethod = 'cod'" /><span><strong>Cash on delivery</strong><small>Pay when your order arrives.</small></span></label>
+          </div>
+          <p class="demo-payment-error" role="alert" *ngIf="paymentError">{{ paymentError }}</p>
+        </section>
+
+        <button class="checkout-form__submit" type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Processing demo payment...' : paymentMethod === 'cod' ? 'Place order' : 'Pay Now' }}</button>
+      </form>
+
+      <aside class="checkout-summary">
+        <p class="checkout-summary__eyebrow">Order summary</p>
+        <label>Promo code <input type="text" [formControl]="couponInput" placeholder="Enter promo code" /></label>
+        <button type="button" (click)="applyCoupon()" [disabled]="applyingCoupon || isSubmitting">{{ applyingCoupon ? 'Checking…' : 'Apply' }}</button>
+        <p *ngIf="couponMessage" role="status">{{ couponMessage }}</p>
+        <article *ngFor="let item of cartService.items()"><img [src]="item.image" [alt]="item.imageAlt" /><div><strong>{{ item.name }}</strong><span>Qty {{ item.quantity }}</span></div><b>{{ item.price * item.quantity | currency:'INR':'symbol':'1.0-0' }}</b></article>
+        <div class="checkout-summary__totals"><p><span>Subtotal</span><strong>{{ cartService.subtotal() | currency:'INR':'symbol':'1.0-0' }}</strong></p><p><span>Discount</span><strong>−{{ (coupon?.subtotal === cartService.subtotal() ? coupon?.discount : 0) | currency:'INR':'symbol':'1.0-0' }}</strong></p><p><span>Delivery</span><strong>Free</strong></p><p class="checkout-summary__total"><span>Total</span><strong>{{ (coupon?.subtotal === cartService.subtotal() ? coupon?.total : cartService.subtotal()) | currency:'INR':'symbol':'1.0-0' }}</strong></p></div>
+      </aside>
+    </div>
+
+    <ng-template #emptyCart><div class="checkout-empty"><h2>Your cart is empty.</h2><p>Add something lovely before checking out.</p><a routerLink="/products">Browse products</a></div></ng-template>
+  </div>
+
+  <ng-template #successState>
+    <div class="checkout-success"><span aria-hidden="true">✓</span><p>Order confirmed</p><h1>Thank you for shopping with ShopAI.</h1><p>Your order is being prepared. This demo checkout did not process a real payment.</p><a routerLink="/orders">View your orders</a><a class="checkout-success__secondary" routerLink="/products">Continue shopping</a></div>
+  </ng-template>
+</section>

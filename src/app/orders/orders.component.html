@@ -1,0 +1,13 @@
+<section class="orders-page">
+  <div class="orders-page__inner">
+    <div class="orders-page__heading"><p>ShopAI account</p><h1>Your orders</h1></div>
+    <div class="orders-page__list" *ngIf="orderService.orders().length; else noOrders">
+      <article class="order-card" *ngFor="let order of orderService.orders()">
+        <div class="order-card__meta"><div><p>Order {{ order.orderNumber }}</p><span>Placed {{ order.placedAt | date:'d MMM y' }}</span></div><strong>{{ order.status }}</strong></div>
+        <div class="order-card__items"><img *ngFor="let item of order.items.slice(0, 4)" [src]="item.image" [alt]="item.imageAlt" /></div>
+        <div class="order-card__footer"><span>{{ order.items.length }} item<span *ngIf="order.items.length !== 1">s</span></span><strong>{{ order.total | currency:'INR':'symbol':'1.0-0' }}</strong><a [routerLink]="['/orders', order.id]">View order</a></div>
+      </article>
+    </div>
+    <ng-template #noOrders><div class="orders-empty"><span aria-hidden="true">□</span><h2>No orders yet.</h2><p>When you place a ShopAI order, it will appear here.</p><a routerLink="/products">Browse products</a></div></ng-template>
+  </div>
+</section>

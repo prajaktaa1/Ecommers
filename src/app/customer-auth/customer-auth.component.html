@@ -1,0 +1,37 @@
+<main class="customer-auth">
+  <section class="customer-auth__card">
+    <div class="customer-auth__banner">
+      <img src="/images/catalogue-saree.jpg" alt="ShopAI festive saree collection" />
+      <div><span>ShopAI</span><strong>Made for your next beautiful look.</strong></div>
+    </div>
+    <div class="customer-auth__content">
+      <p class="customer-auth__error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+      <ng-container *ngIf="step === 'mobile' && !showPasswordLogin">
+        <h1>Sign in to your profile</h1>
+        <form [formGroup]="phoneForm" (ngSubmit)="continueWithPhone()">
+          <label for="customer-phone">Mobile Number</label>
+          <div class="customer-auth__phone"><span>IN +91</span><input id="customer-phone" formControlName="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Phone Number" maxlength="10" (input)="onPhoneInput($event)" aria-describedby="phone-help" /></div>
+          <small id="phone-help" aria-live="polite">Enter 10 digits, starting with 6–9. {{ phoneForm.controls.phone.value.length }}/10</small>
+          <button class="customer-auth__primary" type="submit" [disabled]="isSubmitting || phoneForm.invalid">{{ isSubmitting ? 'Please wait...' : 'Continue' }}</button>
+        </form>
+        <p class="customer-auth__alternate"><button type="button" class="customer-auth__text-action" (click)="showPasswordLogin = true">Sign in with email and password</button></p>
+      </ng-container>
+      <ng-container *ngIf="step === 'mobile' && showPasswordLogin">
+        <button type="button" class="customer-auth__text-action" (click)="showPasswordLogin = false">Back to mobile sign in</button>
+        <app-login [embedded]="true"></app-login>
+      </ng-container>
+      <ng-container *ngIf="step === 'registration'">
+        <h1>Create your ShopAI account</h1>
+        <form [formGroup]="registrationForm" (ngSubmit)="createAccount()">
+          <label for="customer-name">Full Name</label><input class="customer-auth__field" id="customer-name" formControlName="fullName" autocomplete="name" />
+          <small *ngIf="registrationForm.controls.fullName.touched && registrationForm.controls.fullName.invalid">Enter a name of 2 to 100 characters.</small>
+          <label for="customer-mobile">Mobile Number</label><input class="customer-auth__field" id="customer-mobile" [value]="'+91 ' + phoneForm.controls.phone.value" type="tel" readonly />
+          <label for="customer-email">Email (optional)</label><input class="customer-auth__field" id="customer-email" formControlName="email" type="email" autocomplete="email" />
+          <small *ngIf="registrationForm.controls.email.touched && registrationForm.controls.email.invalid">Enter a valid email address.</small>
+          <button class="customer-auth__primary" type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Creating account...' : 'Create Account' }}</button>
+        </form>
+        <div class="customer-auth__actions"><button type="button" (click)="editNumber()" [disabled]="isSubmitting">Change number</button></div>
+      </ng-container>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,19 @@
+<svg width="800" height="1000" viewBox="0 0 800 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="1000" rx="36" fill="url(#bg)"/>
+  <circle cx="618" cy="188" r="126" fill="#FFF8F2" fill-opacity="0.5"/>
+  <rect x="90" y="90" width="620" height="820" rx="28" fill="#FFFDFC" fill-opacity="0.78"/>
+  <path d="M272 340h92l36 54h0l36-54h92l88 110-60 44-54-64v248c0 52-42 94-94 94h-16c-52 0-94-42-94-94V430l-54 64-60-44 88-110Z" fill="#A7D6E9"/>
+  <circle cx="360" cy="392" r="12" fill="#FFF9F2"/>
+  <circle cx="440" cy="392" r="12" fill="#FFF9F2"/>
+  <path d="M362 560c22 16 42 24 60 24s38-8 60-24" stroke="#FFF9F2" stroke-width="18" stroke-linecap="round"/>
+  <path d="M300 760h202" stroke="#7EABC2" stroke-width="22" stroke-linecap="round"/>
+  <text x="118" y="860" fill="#4D7E99" font-family="Arial, sans-serif" font-size="42" font-weight="700">Baby Clothing</text>
+  <text x="118" y="912" fill="#6E9CB5" font-family="Arial, sans-serif" font-size="24">Soft rompers and cozy sleepwear sets</text>
+  <defs>
+    <linearGradient id="bg" x1="85" y1="90" x2="704" y2="914" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4FBFF"/>
+      <stop offset="0.5" stop-color="#E8F5FB"/>
+      <stop offset="1" stop-color="#FFF4EB"/>
+    </linearGradient>
+  </defs>
+</svg>

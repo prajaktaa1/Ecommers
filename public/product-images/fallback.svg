@@ -1,0 +1,16 @@
+<svg width="800" height="1000" viewBox="0 0 800 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="1000" rx="36" fill="url(#bg)"/>
+  <rect x="92" y="92" width="616" height="816" rx="28" fill="#FFFFFF" fill-opacity="0.72"/>
+  <rect x="222" y="254" width="356" height="356" rx="24" fill="#F7E5ED"/>
+  <path d="M294 552l76-92 64 66 92-120 76 146H294Z" fill="#D9A5BE"/>
+  <circle cx="356" cy="356" r="40" fill="#F2CFE0"/>
+  <text x="146" y="722" fill="#7F1D4E" font-family="Arial, sans-serif" font-size="46" font-weight="700">Image unavailable</text>
+  <text x="146" y="782" fill="#9E6781" font-family="Arial, sans-serif" font-size="26">ShopAI placeholder is shown instead</text>
+  <defs>
+    <linearGradient id="bg" x1="90" y1="88" x2="704" y2="914" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8FB"/>
+      <stop offset="0.5" stop-color="#FCEBF2"/>
+      <stop offset="1" stop-color="#F7D7E5"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,100 @@
+<section class="product-details" *ngIf="product as product; else notFound">
+  <div class="product-details__inner">
+    <a class="product-details__back" routerLink="/products">← Back to catalogue</a>
+
+    <div class="product-details__layout">
+      <div class="product-details__gallery">
+        <div class="product-details__gallery-stage">
+          <div class="product-details__thumbnails" aria-label="Product images">
+            <button *ngFor="let image of (product.images?.length ? product.images : [product.image])" class="product-details__thumbnail" [class.product-details__thumbnail--active]="selectedImage === image" type="button" [attr.aria-label]="product.name + ' view'" (click)="selectedImage = image">
+              <img [src]="image" [alt]="product.name + ' view'" />
+            </button>
+          </div>
+          <div class="product-details__image"><img [src]="selectedImage" [alt]="product.name" /></div>
+        </div>
+      </div>
+
+      <div class="product-details__info">
+        <p class="product-details__category">{{ product.category }} / {{ product.subcategory }}</p>
+        <h1>{{ product.name }}</h1>
+        <p class="product-details__rating"><span aria-hidden="true">&#9733;</span> {{ reviews.count ? reviews.average : 'No reviews yet' }} <span class="product-details__rating-copy">({{ reviews.count }} reviews)</span></p>
+
+        <div class="product-details__price">
+          <strong>{{ product.price | currency:'INR':'symbol':'1.0-0' }}</strong>
+          <del>{{ originalPrice | currency:'INR':'symbol':'1.0-0' }}</del>
+          <span>{{ product.discount }}% off</span>
+        </div>
+
+        <div class="product-details__fulfilment">
+          <p class="product-details__stock" [class.product-details__stock--low]="product.stock < 10">{{ product.stock > 0 ? product.stock + ' in stock' : 'Out of Stock' }}</p>
+          <p>Free standard delivery on this selection</p>
+        </div>
+        <p class="product-details__description">{{ description }}</p>
+
+        <dl class="product-details__specs">
+          <div><dt>Size</dt><dd><button type="button" *ngFor="let size of product.size">{{ size }}</button></dd></div>
+          <div><dt>Color</dt><dd><button type="button" *ngFor="let color of product.color">{{ color }}</button></dd></div>
+          <div><dt>Material</dt><dd>{{ product.material }}</dd></div>
+          <div *ngIf="product.ageRange"><dt>Age range</dt><dd>{{ product.ageRange }} years</dd></div>
+          <div><dt>Occasion</dt><dd>{{ product.occasion.join(', ') }}</dd></div>
+        </dl>
+
+        <div class="product-details__actions">
+          <button type="button" (click)="addToCart()" [disabled]="product.stock <= 0">Add to Cart</button>
+          <button class="product-details__buy" type="button" (click)="buyNow()" [disabled]="product.stock <= 0">Buy Now</button>
+          <button class="product-details__buy" type="button" (click)="wishlistService.toggle(toProductCard(product))">{{ wishlistService.has(product.id) ? 'Remove from Wishlist' : 'Add to Wishlist' }}</button>
+        </div>
+        <p *ngIf="cartError" role="alert">{{ cartError }}</p>
+      </div>
+    </div>
+
+    <section class="product-details__related"><h2>AI Outfit Builder</h2><p>Build a look from available catalogue products.</p>
+      <label>Budget (optional) <input type="number" min="1" [formControl]="outfitBudget" /></label>
+      <button type="button" (click)="buildOutfit()" [disabled]="outfitLoading || outfitBudget.invalid || product.stock <= 0">{{ outfitLoading ? 'Building…' : 'Build a look' }}</button>
+      <ng-container *ngIf="outfit as look"><p>Total: {{ outfitTotal | currency:'INR' }}</p><p *ngIf="!look.slots.length">No matching items fit this selection and budget.</p>
+        <div class="product-details__related-grid"><app-product-card *ngFor="let item of outfitItems" [product]="item" [productId]="item.id"></app-product-card></div>
+        <label *ngFor="let slot of look.slots; let i = index">{{ slot.label }} <select [value]="slot.selectedId" (change)="swapOutfit(i, $event)"><option *ngFor="let option of slot.options" [value]="option.id">{{ option.name }} — {{ option.price | currency:'INR' }}</option></select></label>
+        <label>Look name <input [formControl]="lookName" maxlength="100" placeholder="My look" /></label>
+        <button type="button" (click)="saveOutfit()" [disabled]="lookName.invalid">Save Look</button>
+        <button type="button" (click)="addOutfit()" [disabled]="isAddingLook">Add Entire Look to Cart</button>
+      </ng-container><p role="status" *ngIf="outfitMessage">{{ outfitMessage }}</p>
+    </section>
+    <section class="product-details__related"><h2>Ratings &amp; Reviews</h2>
+      <p *ngIf="!reviews.count">No customer reviews yet.</p>
+      <article *ngFor="let review of reviews.reviews"><strong>{{ review.rating }} / 5</strong><p>{{ review.text }}</p></article>
+      <form *ngIf="eligibleReviewOrders.length" [formGroup]="reviewForm" (ngSubmit)="submitReview()"><h3>Write a review</h3>
+        <label>Order <select formControlName="orderId"><option *ngFor="let order of eligibleReviewOrders" [value]="order.id">{{ order.orderNumber }}</option></select></label>
+        <label>Rating <select formControlName="rating"><option [ngValue]="1">1</option><option [ngValue]="2">2</option><option [ngValue]="3">3</option><option [ngValue]="4">4</option><option [ngValue]="5">5</option></select></label>
+        <label>Review (optional) <textarea formControlName="text" maxlength="1000"></textarea></label><button type="submit" [disabled]="reviewForm.invalid">Submit review</button>
+      </form><p role="status" *ngIf="reviewMessage">{{ reviewMessage }}</p>
+    </section>
+    <section class="product-details__related" *ngIf="completeLook.length || isLookLoading">
+      <div><p>Curated for you</p><h2>Complete the Look</h2></div>
+      <p *ngIf="isLookLoading">Finding matching products…</p>
+      <div class="product-details__related-grid" *ngIf="completeLook.length">
+        <app-product-card *ngFor="let match of completeLook" [product]="match" [productId]="match.id" [recommendationReason]="match.reason"></app-product-card>
+      </div>
+      <div class="product-details__actions" *ngIf="completeLook.length">
+        <button type="button" (click)="addCompleteLook()" [disabled]="isAddingLook">{{ isAddingLook ? 'Adding…' : 'Add Complete Look to Cart' }}</button>
+        <label>Look name <input [formControl]="lookName" maxlength="100" placeholder="My look" /></label><button type="button" (click)="saveLook()" [disabled]="lookName.invalid">Save Look</button>
+      </div>
+      <p role="status" *ngIf="lookMessage">{{ lookMessage }}</p>
+    </section>
+
+    <section class="product-details__related" *ngIf="recentlyViewed.length">
+      <div><h2>Recently Viewed</h2></div>
+      <div class="product-details__related-grid"><app-product-card *ngFor="let item of recentlyViewed" [product]="toProductCard(item)" [productId]="item.id"></app-product-card></div>
+    </section>
+    <section class="product-details__related" *ngIf="relatedProducts.length">
+      <div><p>You may also like</p><h2>More to explore</h2></div>
+      <div class="product-details__related-grid">
+        <app-product-card *ngFor="let related of relatedProducts" [product]="toProductCard(related)" [productId]="related.id"></app-product-card>
+      </div>
+    </section>
+  </div>
+</section>
+
+<ng-template #notFound>
+  <section class="product-details" *ngIf="isLoading; else missingProduct"><div class="product-details__inner product-details__missing"><h1>Loading product…</h1></div></section>
+  <ng-template #missingProduct><section class="product-details"><div class="product-details__inner product-details__missing"><h1>Product not found</h1><a routerLink="/products">Return to products</a></div></section></ng-template>
+</ng-template>

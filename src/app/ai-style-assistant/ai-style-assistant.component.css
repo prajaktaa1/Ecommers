@@ -1,0 +1,36 @@
+.ai-style-assistant { padding: var(--section-space) var(--page-padding); background: #fffaf5; border-top: 1px solid var(--border); }
+.ai-style-assistant__inner { max-width: var(--container); margin: 0 auto; }
+.ai-style-assistant__hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(370px, .9fr); gap: 40px; }
+.ai-style-assistant__eyebrow, .ai-style-assistant__result-eyebrow, .ai-style-assistant__panel-heading p { margin: 0 0 8px; color: var(--brand); font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.ai-style-assistant__copy h2, .ai-style-assistant__result-header h3, .ai-style-assistant__panel-heading h4 { margin: 0; color: var(--text); }
+.ai-style-assistant__copy h2 { max-width: 620px; font-family: Georgia, serif; font-size: clamp(2rem, 3vw, 2.8rem); line-height: 1.1; }
+.ai-style-assistant__text, .ai-style-assistant__preview p, .ai-style-assistant__result-reason, .ai-style-assistant__alternative p { line-height: 1.6; }
+.ai-style-assistant__text { max-width: 650px; margin: 14px 0 0; }
+.ai-style-assistant__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.ai-style-assistant__tags span { padding: 7px 10px; border: 1px solid #e6d3cd; border-radius: 999px; font-size: .8rem; }
+.ai-style-assistant__aside, .ai-style-assistant__result-shell, .ai-style-assistant__panel { border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.ai-style-assistant__aside { padding: 24px; background: #fffdfa; }
+.ai-style-assistant__preview p { margin: 6px 0 0; }
+.ai-style-assistant__form { display: grid; gap: 9px; margin-top: 18px; }
+.ai-style-assistant__form label { font-size: .88rem; font-weight: 700; }
+.ai-style-assistant__form textarea { width: 100%; min-height: 116px; box-sizing: border-box; resize: vertical; border: 1px solid var(--border); border-radius: 10px; padding: 12px; line-height: 1.5; }
+.ai-style-assistant__form textarea:focus { border-color: var(--brand); }
+.ai-style-assistant__field-error, .ai-style-assistant__error { color: #a52545; }
+.ai-style-assistant__button { justify-self: start; min-height: 44px; border: 0; border-radius: 999px; padding: 0 19px; background: var(--brand); color: #fff; font-weight: 800; cursor: pointer; }
+.ai-style-assistant__button:hover:not(:disabled) { background: var(--brand-dark); }
+.ai-style-assistant__button:disabled { cursor: wait; opacity: .7; }
+.ai-style-assistant__results { margin-top: 28px; }
+.ai-style-assistant__loading, .ai-style-assistant__error { margin: 0; padding: 12px; border: 1px solid var(--border); border-radius: 6px; }
+.ai-style-assistant__result-shell { padding: 22px; }
+.ai-style-assistant__result-header, .ai-style-assistant__alternative-header { display: flex; gap: 18px; justify-content: space-between; align-items: flex-start; }
+.ai-style-assistant__result-reason { max-width: 720px; margin: 8px 0 0; }
+.ai-style-assistant__summary { flex: 0 0 auto; display: grid; gap: 3px; min-width: 145px; padding: 12px; border-radius: 6px; background: var(--surface-muted); }
+.ai-style-assistant__summary span, .ai-style-assistant__summary small { font-size: .76rem; }
+.ai-style-assistant__summary strong { font-size: 1.2rem; }
+.ai-style-assistant__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.ai-style-assistant__cards--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; }
+.ai-style-assistant__details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.ai-style-assistant__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }.ai-style-assistant__grid > * { padding: 18px 16px; border: 1px solid #eadad3; border-radius: 14px; background: rgba(255,255,255,.68); }
+@media (max-width: 980px) { .ai-style-assistant__hero, .ai-style-assistant__details { grid-template-columns: 1fr; } .ai-style-assistant__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ai-style-assistant { padding-top: 40px; padding-bottom: 40px; } .ai-style-assistant__result-shell, .ai-style-assistant__panel, .ai-style-assistant__aside { padding: 16px; } .ai-style-assistant__result-header, .ai-style-assistant__alternative-header { flex-direction: column; } .ai-style-assistant__summary { width: 100%; box-sizing: border-box; } .ai-style-assistant__cards, .ai-style-assistant__cards--compact, .ai-style-assistant__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+

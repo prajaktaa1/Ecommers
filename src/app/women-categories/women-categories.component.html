@@ -1,0 +1,13 @@
+<div class="women-page">
+  <section class="women-hero">
+    <div class="women-hero__content"><p class="eyebrow">THE SHOPAI WOMEN'S EDIT</p><h1>Style Made for You</h1><p>Discover thoughtful fashion and finishing touches for every occasion.</p><div class="women-hero__actions"><a href="#women-products">Shop Now</a><a routerLink="/my-style">Try AI Stylist</a></div></div>
+    <img src="/product-images/sarees/designer-saree-1.webp" alt="Woman wearing an emerald green saree" fetchpriority="high">
+  </section>
+  <section class="women-section" aria-labelledby="women-edit-title">
+    <p class="eyebrow">FIND YOUR FAVOURITES</p><h2 id="women-edit-title">Shop by category</h2>
+    <div class="category-row"><a *ngFor="let item of categories" class="category-card" routerLink="/products" [queryParams]="{ category: item.category }"><img *ngIf="item.image; else imagePlaceholder" [src]="item.image" alt="" loading="lazy"><ng-template #imagePlaceholder><span class="image-placeholder" aria-hidden="true">ShopAI</span></ng-template><span>{{ item.name }}</span></a></div>
+  </section>
+  <section class="women-section wedding-edit"><img src="/images/catalogue-jewellery-set.jpg" alt="Jewellery for an occasion" loading="lazy"><div><p class="eyebrow">CELEBRATE IN STYLE</p><h2>The Wedding Edit</h2><p>Discover sarees, jewellery and finishing touches for your occasion looks.</p><a routerLink="/products" [queryParams]="{ category: 'Wedding' }">Explore the edit →</a></div></section>
+  <section class="women-section" aria-labelledby="women-picks-title"><p class="eyebrow">A LITTLE SOMETHING FOR EVERY DAY</p><h2 id="women-picks-title">ShopAI Picks</h2><div class="picks-row"><a *ngFor="let item of picks" routerLink="/products" [queryParams]="{ q: item.query }">{{ item.name }} <span aria-hidden="true">→</span></a></div></section>
+  <section class="women-section offer-edit"><div><p class="eyebrow">THE NEW SEASON EDIT</p><h2>Discover more for less</h2><p>Find a little inspiration for every day.</p></div><div class="offer-edit__links"><a routerLink="/products" [queryParams]="{ category: 'Offers' }">Trending Now</a><a routerLink="/products" [queryParams]="{ category: 'Offers' }">Budget Picks</a><a routerLink="/products" [queryParams]="{ category: 'Offers' }">Top Rated</a><a routerLink="/products" [queryParams]="{ category: 'Offers' }">Daily Essentials</a></div></section>
+</div>

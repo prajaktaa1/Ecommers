@@ -1,0 +1,62 @@
+<app-hero></app-hero>
+<main class="home-page">
+  <section class="home-editorials" aria-label="Explore ShopAI edits">
+    <a routerLink="/products" [queryParams]="{ category: 'Wedding' }"><img src="/product-images/sarees/bridal-saree-1.webp" alt="" loading="lazy"><span><small>OCCASION EDIT</small><strong>Wedding favourites</strong><b>Explore →</b></span></a>
+    <a routerLink="/products" [queryParams]="{ category: 'Beauty' }"><img src="/product-images/beauty/skincare-1.webp" alt="" loading="lazy"><span><small>THE BEAUTY EDIT</small><strong>Everyday essentials</strong><b>Explore →</b></span></a>
+    <a routerLink="/products" [queryParams]="{ category: 'Baby & Kids' }"><img src="/product-images/baby-kids/baby-clothing-1.jpg" alt="" loading="lazy"><span><small>FOR LITTLE ONES</small><strong>Baby &amp; Kids</strong><b>Explore →</b></span></a>
+    <a routerLink="/try-on"><img src="/product-images/sarees/designer-saree-1.webp" alt="" loading="lazy"><span><small>SHOPAI STUDIO</small><strong>Try on your style</strong><b>Explore →</b></span></a>
+  </section>
+  <section class="home-product-section" aria-labelledby="trending-heading">
+    <div class="home-section-heading"><div><p>Trending now</p><h2 id="trending-heading">Loved across ShopAI</h2><span>Top-rated fashion, beauty and baby essentials from our current catalogue.</span></div><a routerLink="/products">Shop all products</a></div>
+    <div class="home-product-grid" *ngIf="trendingProducts.length; else homeLoading"><app-product-card *ngFor="let product of trendingProducts" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div>
+  </section>
+
+  <section class="home-ai-promo" aria-label="ShopAI AI Stylist">
+    <div><p>Shopping, made personal</p><h2>A little help finding your next favourite.</h2><span>Describe what you need and explore thoughtful matches from the ShopAI catalogue.</span>
+      <div class="home-ai-features"><span>AI Personal Shopper</span><span>Natural Language Search</span><span>Complete the Look</span><a routerLink="/try-on">Virtual Try-On →</a></div>
+    </div>
+    <a routerLink="/my-style">Try AI Stylist</a>
+  </section>
+
+  <section class="home-product-section" aria-labelledby="budget-heading" *ngIf="budgetProducts.length">
+    <div class="home-section-heading"><div><p>Everyday value</p><h2 id="budget-heading">Under ₹999</h2></div><a routerLink="/products" [queryParams]="{ category: 'Offers', section: 'under-999' }">View budget picks</a></div>
+    <div class="home-product-grid"><app-product-card *ngFor="let product of budgetProducts" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div>
+  </section>
+
+  <section class="home-product-section" aria-labelledby="wedding-heading">
+    <div class="home-section-heading"><div><p>The occasion edit</p><h2 id="wedding-heading">Made for memorable moments</h2><span>Discover the details that bring a celebration look together.</span></div><a routerLink="/products" [queryParams]="{ category: 'Wedding' }">View Wedding Edit</a></div>
+    <div class="home-edit-grid home-edit-grid--wedding"><a *ngFor="let edit of weddingEdits" routerLink="/products" [queryParams]="{ category: 'Wedding', section: edit.section }"><img [src]="edit.image" [alt]="edit.label" loading="lazy"><span>{{ edit.label }} <b>→</b></span></a></div>
+    <div class="home-product-grid home-extra-products" *ngIf="weddingProducts.length"><app-product-card *ngFor="let product of weddingProducts" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div>
+  </section>
+
+  <section class="home-product-section" aria-labelledby="beauty-heading">
+    <div class="home-section-heading"><div><p>Beauty &amp; new arrivals</p><h2 id="beauty-heading">Your everyday beauty edit</h2><span>Makeup, skincare, fragrance and beauty devices from the catalogue.</span></div><a routerLink="/products" [queryParams]="{ category: 'Beauty' }">Explore beauty</a></div>
+    <div class="home-product-grid" *ngIf="beautyProducts.length; else homeLoading"><app-product-card *ngFor="let product of beautyProducts" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div>
+  </section>
+
+  <section class="home-product-section" aria-labelledby="baby-heading">
+    <div class="home-section-heading"><div><p>For the little ones</p><h2 id="baby-heading">A little more to love</h2><span>Thoughtful finds for everyday moments, big and small.</span></div><a routerLink="/products" [queryParams]="{ category: 'Baby & Kids' }">Shop Baby &amp; Kids</a></div>
+    <div class="home-edit-grid home-edit-grid--baby"><a *ngFor="let edit of babyEdits" routerLink="/products" [queryParams]="{ category: 'Baby & Kids', subcategory: edit.label }"><img [src]="edit.image" [alt]="edit.label" loading="lazy"><span>{{ edit.label }} <b>→</b></span></a></div>
+    <div class="home-product-grid home-extra-products" *ngIf="babyProducts.length"><app-product-card *ngFor="let product of babyProducts" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div>
+  </section>
+
+  <section class="home-product-section home-product-section--offers" aria-labelledby="offers-heading">
+    <div class="home-section-heading"><div><p>Offers</p><h2 id="offers-heading">Shop more, spend smarter</h2><span>Current ShopAI products with savings built in.</span></div><a routerLink="/products" [queryParams]="{ category: 'Offers' }">See all offers</a></div>
+    <div class="home-offer-links"><a *ngFor="let edit of offerEdits" routerLink="/products" [queryParams]="{ category: 'Offers', section: edit.section }">{{ edit.label }} →</a><a href="#new-arrivals">New Arrivals ↓</a></div>
+    <div class="home-product-grid" *ngIf="offerProducts.length"><app-product-card *ngFor="let product of offerProducts" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div>
+  </section>
+
+  <section id="new-arrivals" class="home-product-section" aria-labelledby="arrivals-heading">
+    <div class="home-section-heading"><div><p>Just in</p><h2 id="arrivals-heading">New arrivals</h2><span>Fresh finds from the ShopAI catalogue.</span></div><a routerLink="/products">View all products</a></div>
+    <div class="home-product-grid" *ngIf="newArrivalProducts.length; else homeLoading"><app-product-card *ngFor="let product of newArrivalProducts" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div>
+  </section>
+
+  <section class="home-product-section" aria-labelledby="top-rated-heading" *ngIf="topRatedProducts.length">
+    <div class="home-section-heading"><div><p>Customer favourites</p><h2 id="top-rated-heading">Top rated</h2></div><a routerLink="/products" [queryParams]="{ category: 'Offers', section: 'top-rated' }">Explore top rated</a></div>
+    <div class="home-product-grid"><app-product-card *ngFor="let product of topRatedProducts" [product]="toProductCard(product)" [productId]="product.id"></app-product-card></div>
+  </section>
+
+  <ng-template #homeLoading><p class="home-loading" *ngIf="isLoading">Loading ShopAI favourites…</p><p class="home-loading" *ngIf="!isLoading">Products will appear here shortly.</p></ng-template>
+</main>
+<div id="ai-stylist"><app-ai-style-assistant></app-ai-style-assistant></div>
+<app-footer></app-footer>

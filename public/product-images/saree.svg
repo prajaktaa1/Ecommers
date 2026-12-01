@@ -1,0 +1,22 @@
+<svg width="800" height="1000" viewBox="0 0 800 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="1000" rx="36" fill="url(#bg)"/>
+  <circle cx="602" cy="188" r="122" fill="url(#glow)" fill-opacity="0.55"/>
+  <rect x="92" y="92" width="616" height="816" rx="28" fill="#FFF8FB" fill-opacity="0.72"/>
+  <path d="M410 274c66 0 126 56 126 139v233c0 78-56 132-136 132-77 0-136-55-136-132V413c0-83 69-139 146-139Z" fill="#A61E5C"/>
+  <path d="M328 412c0-49 33-84 82-84 51 0 82 35 82 84v236c0 51-33 81-90 81-48 0-74-22-74-62 0-24 14-49 34-69 17-17 33-34 33-60 0-20-10-36-24-49-22-21-43-46-43-77Z" fill="#F8C7D9"/>
+  <path d="M323 416c27 25 58 49 93 72 38 24 71 56 89 100" stroke="#FFF3F8" stroke-width="20" stroke-linecap="round"/>
+  <path d="M286 736c58-16 104-23 140-23 48 0 88 12 117 30" stroke="#7A103F" stroke-width="18" stroke-linecap="round"/>
+  <text x="120" y="860" fill="#7A103F" font-family="Arial, sans-serif" font-size="42" font-weight="700">Saree Collection</text>
+  <text x="120" y="912" fill="#A4587A" font-family="Arial, sans-serif" font-size="24">Festive drapes and elegant silhouettes</text>
+  <defs>
+    <linearGradient id="bg" x1="80" y1="86" x2="704" y2="905" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCE7F3"/>
+      <stop offset="0.5" stop-color="#F9D4E5"/>
+      <stop offset="1" stop-color="#F6B9C8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(602 188) rotate(90) scale(122)">
+      <stop stop-color="#FFF9FC"/>
+      <stop offset="1" stop-color="#FFF9FC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

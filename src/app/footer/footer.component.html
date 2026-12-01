@@ -1,0 +1,43 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" routerLink="/" aria-label="ShopAI home">ShopAI</a>
+      <p class="site-footer__label">Premium women and baby shopping</p>
+      <p>
+        ShopAI brings together women's fashion, beauty, accessories, and baby essentials in one modern shopping destination built for smarter discovery.
+      </p>
+    </div>
+
+    <div class="site-footer__column">
+      <h3>Account</h3>
+      <ul>
+        <li *ngFor="let item of accountLinks"><a [routerLink]="item.route">{{ item.label }}</a></li>
+      </ul>
+    </div>
+
+    <div class="site-footer__column">
+      <h3>Women Categories</h3>
+      <ul>
+        <li *ngFor="let item of womenCategories">{{ item }}</li>
+      </ul>
+    </div>
+
+    <div class="site-footer__column">
+      <h3>Baby Categories</h3>
+      <ul>
+        <li *ngFor="let item of babyCategories">{{ item }}</li>
+      </ul>
+    </div>
+
+    <div class="site-footer__column">
+      <h3>Contact / Support</h3>
+      <ul>
+        <li *ngFor="let item of contactItems">{{ item }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <p>&copy; {{ currentYear }} ShopAI. All rights reserved.</p>
+  </div>
+</footer>
